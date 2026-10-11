@@ -2,6 +2,7 @@
 date: 2026-10-11
 tags: [MoonLifter, モデリング, 同定, 一覧]
 source: 週報No.45〜46と過去会話から整理(最新値は2026-10-09時点。2026-10-11 に週報No.46・MoonLifter_sim8.m・同定ログと照合)
+aliases: [パラメータ, パラメータ表, Ks, Kf, Jm, Jl, Kt]
 ---
 # MoonLifter 8次モデルのパラメータ一覧(最新値)
 

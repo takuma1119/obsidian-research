@@ -2,6 +2,7 @@
 date: 2026-07-28
 tags: [MoonLifter, モデリング, シミュレーション, 実装, 制御]
 source: Claude Code 過去会話(12_MATLAB/06_状態方程式, 2026-07-27〜08-17)
+aliases: [8次モデル, Simulink, 状態方程式]
 ---
 # MoonLifter 8次モデルとSimulink実装のメモ
 

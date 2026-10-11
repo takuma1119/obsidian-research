@@ -3,6 +3,7 @@ date: 2025-09-17
 tags: [週次, MoonLifter]
 source: 週報LaTeX 250917/Report_Template.tex
 report_no: 18
+aliases: [No.18, 報告書No.18, 2025-09-17]
 ---
 # 報告会No.18(2025-09-17)
 

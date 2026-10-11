@@ -2,6 +2,7 @@
 date: 2026-10-09
 tags: [MoonLifter, 実験, モデリング, 同定, 慣性]
 source: Claude Code 過去会話(12_MATLAB, 2026-10-05〜10-09)
+aliases: [慣性, Jm, Jl, Ja, 方形波]
 ---
 # 慣性(Jm, Jl)の同定の整理(10月)
 

@@ -3,6 +3,7 @@ date: 2026-07-01
 tags: [週次, MoonLifter]
 source: 週報LaTeX 260701/Report_Template.tex
 report_no: 34
+aliases: [No.34, 報告書No.34, 2026-07-01]
 ---
 # 報告会No.34(2026-07-01)
 

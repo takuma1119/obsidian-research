@@ -1,8 +1,9 @@
 ---
 date: 2026-10-07
-tags: [週次, MoonLifter]
+tags: [週次, MoonLifter, 議事録]
 source: 週報LaTeX 261007/Report_Template.tex
 report_no: 45
+aliases: [No.45, 報告書No.45, 2026-10-07]
 ---
 # 報告会No.45(2026-10-07)
 

@@ -2,6 +2,7 @@
 date: 2026-10-11
 tags: [MoonLifter, モデリング, 実験, 摩擦同定]
 source: Claude Code 過去会話(07_ML, 12_MATLAB)から抽出
+aliases: [摩擦, Fclmb, クーロン摩擦, Dm, 粘性摩擦, Fq]
 ---
 # MoonLifter 摩擦まわりの同定値(会話から抽出)
 

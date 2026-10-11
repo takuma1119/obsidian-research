@@ -1,8 +1,9 @@
 ---
 date: 2026-08-26
-tags: [週次, MoonLifter]
+tags: [週次, MoonLifter, 議事録]
 source: 週報LaTeX 260826/Report_Template.tex
 report_no: 41
+aliases: [No.41, 報告書No.41, 2026-08-26]
 ---
 # 報告会No.41(2026-08-26)
 

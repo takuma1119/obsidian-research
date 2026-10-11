@@ -2,6 +2,7 @@
 date: 2026-09-02
 tags: [MoonLifter, モデリング, シミュレーション, 実装, 検討ログ]
 source: Claude Code 過去会話(12_MATLAB/06_状態方程式/01_SimpleLift_2次モデル, 2026-08-24〜09-02)
+aliases: [2次モデル, 簡易モデル, SimpleLift]
 ---
 # SimpleLift(2次モデル)の立式と、チェーンが速度・ロードセルに与える影響
 

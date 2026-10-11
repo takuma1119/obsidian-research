@@ -2,6 +2,7 @@
 date: 2026-09-30
 tags: [MoonLifter, 実験, 制御, 周波数応答, FRA]
 source: Claude Code 過去会話(07_ML/ARCSのデータ/260930FRA_30kg ほか, 2026-09-30)
+aliases: [FRA, 周波数応答, 共振, 反共振]
 ---
 # 30kg荷重でのFRA(周波数応答解析)の測定と共振・反共振
 
