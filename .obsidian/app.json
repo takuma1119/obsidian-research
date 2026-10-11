@@ -1,1 +1,6 @@
-{}
+{
+  "userIgnoreFilters": [
+    "_import/",
+    "_setup/"
+  ]
+}

@@ -8,7 +8,7 @@ Vaultの場所: `C:\Users\takum\Obsidian\研究`
 - `notes/`      整理した知見。フォルダ分けせず、タグと `[[リンク]]` で整理。1ノート1テーマ
 - `decisions/`  シミュレーション等の検討ログ(決定ログ型)。`YYYY-MM-DD_題名.md`
 - `papers/`     文献メモ。`著者年_題名.md`
-- `weekly/`     報告会(毎週水曜)ごと。`YYYY-MM-DD.md`(報告会の日付)
+- `weekly/`     報告会(毎週水曜)ごと。`報告会No.N.md`(frontmatter の `date` が報告会の日付。名前に日付は入れない)
 - `templates/`  ノートの型(daily / 実験ノート / 検討ログ / 文献メモ / 週次)
 
 ## 合言葉(これを言われたときだけ書き込む。勝手に記録しない)
