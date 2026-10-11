@@ -4,9 +4,16 @@
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": true,
-  "showOrphans": false,
+  "showOrphans": true,
   "collapse-color-groups": false,
   "colorGroups": [
+    {
+      "query": "path:daily",
+      "color": {
+        "a": 1,
+        "rgb": 16753920
+      }
+    },
     {
       "query": "path:weekly",
       "color": {
@@ -53,6 +60,6 @@
   "repelStrength": 12,
   "linkStrength": 1,
   "linkDistance": 120,
-  "scale": 0.4505081176757747,
+  "scale": 0.4505081176757745,
   "close": true
 }
