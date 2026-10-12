@@ -11,7 +11,7 @@
       "query": "path:daily",
       "color": {
         "a": 1,
-        "rgb": 16753920
+        "rgb": 16768384
       }
     },
     {
@@ -60,6 +60,6 @@
   "repelStrength": 12,
   "linkStrength": 1,
   "linkDistance": 120,
-  "scale": 0.4505081176757745,
+  "scale": 1.5471457846770242,
   "close": true
 }
