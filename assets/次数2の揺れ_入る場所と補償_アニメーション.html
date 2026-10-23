@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>次数2の揺れの入る場所</title>
+<!-- 2026-10-24 Claude 作成。週報 No.47 4章の説明用。左のモデルは 2 つの円盤とばねの簡単なモデル(実機の値ではない)。下のグラフは Seq18 の実データ -->
+<style>
+:root{--text-primary:#0b0b0b;--text-secondary:#52514e;--surface-1:#f5f4ef;--surface-2:#ffffff;--border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.25);--bg-accent:#e6f1fb;--text-accent:#0c447c;--border-accent:#378add}
+@media (prefers-color-scheme: dark){:root{--text-primary:#f0efec;--text-secondary:#c3c2b7;--surface-1:#1a1a19;--surface-2:#262624;--border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.25);--bg-accent:#0c447c;--text-accent:#e6f1fb;--border-accent:#85b7eb}}
+body{margin:0;padding:16px;background:var(--surface-2);color:var(--text-primary);font-family:system-ui,"Yu Gothic UI","Meiryo",sans-serif}
+main{max-width:720px;margin:0 auto}
+h1{font-size:20px;font-weight:500;margin:0 0 12px}
+button{font:inherit;color:var(--text-primary);background:transparent;border:0.5px solid var(--border-strong);border-radius:8px;cursor:pointer}
+.stp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.stp button{font-size:13px;padding:6px 10px}
+.stp button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.cap{font-size:14px;color:var(--text-secondary);margin:4px 0 8px;min-height:44px;line-height:1.6}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0}
+.mt div{background:var(--surface-1);border-radius:8px;padding:8px 12px}
+.mt span{display:block;font-size:12px;color:var(--text-secondary)}
+.mt b{font-size:20px;font-weight:500}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--text-secondary);margin:4px 0}
+.lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.ln{stroke:var(--text-secondary);stroke-width:1.5;fill:none}
+.bx{fill:var(--surface-1);stroke:var(--text-secondary);stroke-width:1}
+.tt{font-size:13px;fill:var(--text-primary);text-anchor:middle;dominant-baseline:central}
+.sg{font-size:12px;fill:var(--text-secondary)}
+#bd g{transition:opacity .3s}
+.flow{stroke-dasharray:6 4;animation:fl .8s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-10}}
+.note{font-size:12px;color:var(--text-secondary);line-height:1.6;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>1 回転 2 回の揺れはどこから入るか（週報 No.47 4章）</h1>
+<div class="stp" id="stp">
+<button data-s="0">① 実機の振動</button>
+<button data-s="1">② (a) ねじれに入れる</button>
+<button data-s="2">③ (b) モータの軸に入れる</button>
+<button data-s="3">④ (a) ＋陶山さんの補償</button>
+<button data-s="4">⑤ (b) ＋モータ側の補償</button>
+</div>
+<div class="cap" id="cap"></div>
+<svg id="bd" viewBox="0 0 680 300" width="100%" role="img" aria-label="4次モデルのブロック線図。揺れを入れる場所 (a)(b) と補償の経路">
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--text-secondary)"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e34948"/></marker>
+<marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6250d6"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1baf7a"/></marker>
+</defs>
+<text x="14" y="22" class="sg" id="qT"></text>
+<text x="14" y="245" class="tt" style="text-anchor:start">i_q</text>
+<line x1="30" y1="245" x2="50" y2="245" class="ln" marker-end="url(#ag)"/>
+<circle cx="60" cy="245" r="9" class="bx"/>
+<line x1="69" y1="245" x2="89" y2="245" class="ln" marker-end="url(#ag)"/>
+<rect x="90" y="230" width="50" height="30" class="bx"/><text x="115" y="245" class="tt">K_t</text>
+<line x1="140" y1="245" x2="190" y2="245" class="ln" marker-end="url(#ag)"/>
+<circle cx="200" cy="245" r="9" class="bx"/>
+<text x="183" y="236" class="sg">+</text><text x="206" y="228" class="sg">−</text><text x="206" y="268" class="sg">+</text>
+<line x1="209" y1="245" x2="239" y2="245" class="ln" marker-end="url(#ag)"/>
+<rect x="240" y="228" width="70" height="34" class="bx"/><text x="275" y="245" class="tt">1/(J_m s)</text>
+<line x1="310" y1="245" x2="470" y2="245" class="ln"/><text x="390" y="234" class="tt" style="font-size:12px">ω_m</text>
+<circle cx="470" cy="245" r="3" style="fill:var(--text-secondary)"/>
+<line x1="470" y1="245" x2="470" y2="216" class="ln" marker-end="url(#ag)"/>
+<rect x="450" y="185" width="40" height="30" class="bx"/><text x="470" y="200" class="tt">1/R_g</text>
+<line x1="470" y1="185" x2="470" y2="160" class="ln" marker-end="url(#ag)"/>
+<circle cx="470" cy="150" r="9" class="bx"/>
+<text x="476" y="174" class="sg">+</text><text x="476" y="134" class="sg">−</text>
+<line x1="461" y1="150" x2="411" y2="150" class="ln" marker-end="url(#ag)"/>
+<rect x="330" y="134" width="80" height="32" class="bx"/><text x="370" y="150" class="tt">K_s/s + D_s</text>
+<line x1="330" y1="150" x2="200" y2="150" class="ln"/><text x="265" y="140" class="tt" style="font-size:12px">τ_s（ねじれ）</text>
+<circle cx="200" cy="150" r="3" style="fill:var(--text-secondary)"/>
+<line x1="200" y1="150" x2="200" y2="184" class="ln" marker-end="url(#ag)"/>
+<rect x="180" y="185" width="40" height="30" class="bx"/><text x="200" y="200" class="tt">1/R_g</text>
+<line x1="200" y1="215" x2="200" y2="235" class="ln" marker-end="url(#ag)"/>
+<polyline points="200,150 200,60 239,60" class="ln" marker-end="url(#ag)"/>
+<rect x="240" y="45" width="60" height="30" class="bx"/><text x="270" y="60" class="tt">1/J_L</text>
+<line x1="300" y1="60" x2="369" y2="60" class="ln" marker-end="url(#ag)"/><text x="322" y="50" class="tt" style="font-size:12px">ω̇_ℓ</text>
+<circle cx="340" cy="60" r="3" style="fill:var(--text-secondary)"/>
+<rect x="370" y="45" width="44" height="30" class="bx"/><text x="392" y="60" class="tt">1/s</text>
+<polyline points="414,60 470,60 470,140" class="ln" marker-end="url(#ag)"/><text x="444" y="50" class="tt" style="font-size:12px">ω_ℓ</text>
+<polyline points="340,60 340,25 379,25" class="ln" marker-end="url(#ag)"/>
+<rect x="380" y="12" width="66" height="26" class="bx"/><text x="413" y="25" class="tt">m_L r/g</text>
+<line x1="446" y1="25" x2="490" y2="25" class="ln" marker-end="url(#ag)"/>
+<text x="494" y="25" class="tt" style="text-anchor:start;fill:#eb6834">F_lc（ロードセル）</text>
+<text x="676" y="294" class="sg" style="text-anchor:end">摩擦・重力・検出遅れは省略</text>
+<g id="gA">
+<rect x="540" y="134" width="112" height="32" fill="none" stroke="#e34948" stroke-width="1.5" id="rA"/>
+<text x="596" y="150" class="tt" style="font-size:11px;fill:#e34948">2δω_m cos(2θ_m+φ)</text>
+<line x1="540" y1="150" x2="480" y2="150" stroke="#e34948" stroke-width="2" marker-end="url(#ar)" id="lA"/>
+<text x="510" y="139" class="tt" style="font-size:12px;fill:#e34948">(a) ω_err</text>
+</g>
+<g id="gB">
+<rect x="110" y="270" width="180" height="26" fill="none" stroke="#6250d6" stroke-width="1.5" id="rB"/>
+<text x="200" y="283" class="tt" style="font-size:12px;fill:#6250d6">(b) τ_dis = T sin(2θ_m+ψ)</text>
+<line x1="200" y1="270" x2="200" y2="255" stroke="#6250d6" stroke-width="2" marker-end="url(#av)" id="lB"/>
+</g>
+<g id="gC">
+<text x="60" y="170" class="tt" style="font-size:12px;fill:#1baf7a" id="cIn"></text>
+<line x1="60" y1="178" x2="60" y2="184" stroke="#1baf7a" stroke-width="2"/>
+<rect x="20" y="185" width="80" height="30" fill="none" stroke="#1baf7a" stroke-width="1.5"/>
+<text x="60" y="200" class="tt" style="fill:#1baf7a" id="cTx"></text>
+<line x1="60" y1="215" x2="60" y2="235" stroke="#1baf7a" stroke-width="2" marker-end="url(#at)" id="lC"/>
+</g>
+<g id="gO">
+<line x1="470" y1="245" x2="539" y2="245" class="ln" marker-end="url(#ag)"/>
+<rect x="540" y="230" width="124" height="32" class="bx" style="stroke:#1baf7a"/>
+<text x="602" y="246" class="tt" style="font-size:12px" id="oTx"></text>
+<polyline points="612,32 612,40 668,40 668,229" class="ln" marker-end="url(#ag)" id="oF"/>
+</g>
+</svg>
+<canvas id="cv" style="width:100%;height:230px;display:block"></canvas>
+<div class="lg">
+<span><i style="background:#2a78d6"></i>モータの加速度</span>
+<span><i style="background:#eb6834"></i>ロードセル（荷の加速度）</span>
+<span id="lgp" style="display:none"><i style="background:repeating-linear-gradient(90deg,#898781 0 4px,transparent 4px 7px)"></i>ω_m から予想したロードセル</span>
+<span id="lgr" style="display:none"><i style="background:#e34948"></i>予想とのずれ（オブザーバが δ と思う分）</span>
+</div>
+<canvas id="tr" style="width:100%;height:150px;display:block"></canvas>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:8px 0;font-size:13px;color:var(--text-secondary)">
+<label><input type="checkbox" id="obs"> オブザーバの見方を重ねる（4.4）</label>
+<label style="display:flex;align-items:center;gap:6px">速さ（見やすさ用）<input type="range" id="spd" min="0.2" max="1.2" step="0.1" value="0.6" style="width:110px"></label>
+<button id="pp" style="padding:4px 10px;font-size:13px">一時停止</button>
+</div>
+<div class="mt">
+<div><span>モータの揺れ（補償なし＝100%）</span><b id="m1">-</b></div>
+<div><span>ロードセルの揺れ（補償なし＝100%）</span><b id="m2">-</b></div>
+<div><span>モータとロードセルの向き（14 Hz、Table.6）</span><b id="m3">-</b></div>
+</div>
+<div style="font-size:14px;color:var(--text-secondary);margin:1.2rem 0 4px">4.3 速さによる変わり方（Fig.7 のデータ、P 制御、260915）</div>
+<div class="lg">
+<span><i style="background:var(--text-primary);height:8px;width:8px;border-radius:50%"></i>実機（3 本の平均）</span>
+<span><i style="background:repeating-linear-gradient(90deg,#e34948 0 5px,transparent 5px 8px)"></i>(a) ねじれに入れる δ 一定</span>
+<span><i style="background:#6250d6"></i>(b) モータの軸に入れる T 一定</span>
+</div>
+<div style="position:relative;width:100%;height:230px"><canvas id="ch" role="img" aria-label="モータの速さに対する ω_m の次数2の大きさ">実機はほぼ一定、(a) は速さとともに 100 倍に増え、(b) は実機に近い。</canvas></div>
+<p class="note">
+・アニメーションは、モータと荷を 2 つの円盤とばねで表した簡単なモデル。慣性比と周波数は MoonLifter に近くなるように選んだだけ（共振 20 Hz に対して 14 Hz、④でモータが 236% になる比）で、実際のパラメータではない。揺れは誇張し、平均の回転は止めて揺れだけを見せている。<br>
+・① 実機は、260731（14 Hz）の「ロードセルはモータの加速度より −39°」と「ロードセル/ω_m がモデルの 1.38 倍（0.87/0.63）」の 2 つから作った近似で、記録の波形ではない。<br>
+・④ の 0.2% / 8.9% / 236% は No.47 の Table.3、⑤ の 9.5% と陶山さんの 96% は No.46 のシミュレーション。下のグラフは Seq18（run_Seq18.log）の実データ。<br>
+・グラフは Chart.js をネットから読むので、オフラインでは表示されない。
+</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const J1=1,J2=0.276,k=1,c=0.0465,d1=0.02,d2=0.01;
+const wr=Math.sqrt(k*(J1+J2)/(J1*J2)),w=0.7*wr;
+const ad=(a,b)=>[a[0]+b[0],a[1]+b[1]],sb=(a,b)=>[a[0]-b[0],a[1]-b[1]],mu=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],dv=(a,b)=>{const q=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/q,(a[1]*b[0]-a[0]*b[1])/q]},ab=a=>Math.hypot(a[0],a[1]),pol=(m,d)=>[m*Math.cos(d*Math.PI/180),m*Math.sin(d*Math.PI/180)];
+const s2=[-w*w,0],Z=[k,c*w],A1=[k-J1*w*w,(d1+c)*w],A2=[k-J2*w*w,(d2+c)*w],det=sb(mu(A1,A2),mu(Z,Z));
+function solve(e,u){const Ze=mu(Z,e);const t1=dv(ad(mu(sb(u,Ze),A2),mu(Z,Ze)),det);const t2=dv(ad(mu(A1,Ze),mu(Z,sb(u,Ze))),det);
+return{t1,t2,a1:mu(s2,t1),a2:mu(s2,t2),ts:mu(Z,ad(sb(t1,t2),e)),pr:dv(mu(s2,mu(Z,t1)),A2)};}
+const E=[1,0],O=[0,0];
+const refA=solve(E,O),refB=solve(O,[1,0]);
+function real(){const a1=refB.a1,g=ab(refB.a2)/ab(refB.a1)*1.38;const a2=mu(a1,pol(g,-39));const t1=dv(a1,s2),t2=dv(a2,s2);
+return{t1,t2,a1,a2,ts:mu([-J2*w*w,d2*w],t2),pr:dv(mu(s2,mu(Z,t1)),A2)};}
+const RL=real();
+const SC=[
+{w:'r',r:RL,x:RL,cmp:0,ang:'同じ向き（−39°）',cap:'実機（260731、30 kg、一定電流 2.5 A、14 Hz）。モータとロードセルはほぼ同じ向きに揺れる。揺れの元はまだ決まっていないが、向きは (b) に近い。'},
+{w:'a',r:refA,x:solve(E,O),cmp:0,ang:'逆向き（+151°）',cap:'揺れ ω_err がねじれ（ばね）の中に入る。ばねが勝手に縮むので、モータは押し返され、荷は押し出される → モータとロードセルは逆向きに揺れる。実機（①）と合わない。'},
+{w:'b',r:refB,x:solve(O,[1,0]),cmp:0,ang:'同じ向き（−18°）',cap:'揺れ τ_dis がモータの軸を押す。モータが動き、ばねを通して荷を引っぱる（共振より下の周波数）→ モータとロードセルは同じ向きに揺れる。実機（①）に近い。'},
+{w:'a',r:refA,x:solve(E,[J1*w*w,-d1*w]),cmp:1,ang:'逆向き（+151°）',cap:'前提どおり (a) なら、T_m が「ずれの分だけモータを逆に動かす」電流を出す。ばねは縮まず荷は止まる（連続 0.2%、1 kHz では 8.9%）。代わりにモータが R_g ω_err だけ揺れる（236%）。'},
+{w:'b',r:refB,x:solve(O,[0.095,0]),cmp:3,ang:'同じ向き（−18°）',cap:'実機に近い (b) なら、モータの軸に入る形の補償（−1/K_t）でモータの軸を押す力を直接打ち消せる → 9.5% まで減る（No.46 のシミュレーション）。陶山さんの補償では 96% 残る。'}];
+let cur=0,t=0,run=true,last=performance.now();
+const cv=document.getElementById('cv'),tr=document.getElementById('tr');
+function fit(cn){const r=window.devicePixelRatio||1,b=cn.getBoundingClientRect();cn.width=b.width*r;cn.height=b.height*r;const g=cn.getContext('2d');g.setTransform(r,0,0,r,0,0);return[g,b.width,b.height];}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';
+const val=(p,ph)=>p[0]*Math.cos(ph)-p[1]*Math.sin(ph);
+function arrow(g,x1,y1,x2,y2,col){g.strokeStyle=col;g.fillStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();const a=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-9*Math.cos(a-0.4),y2-9*Math.sin(a-0.4));g.lineTo(x2-9*Math.cos(a+0.4),y2-9*Math.sin(a+0.4));g.fill();}
+function disk(g,x,y,R,ang,col,lab,tx){g.lineWidth=2;g.strokeStyle=col;g.fillStyle=css('--surface-1');g.beginPath();g.arc(x,y,R,0,7);g.fill();g.stroke();
+g.beginPath();g.moveTo(x,y);g.lineTo(x+R*Math.sin(ang),y-R*Math.cos(ang));g.stroke();g.fillStyle=col;g.beginPath();g.arc(x+R*Math.sin(ang),y-R*Math.cos(ang),4,0,7);g.fill();
+g.strokeStyle=tx;g.globalAlpha=0.35;g.setLineDash([3,3]);g.beginPath();g.moveTo(x,y);g.lineTo(x,y-R-6);g.stroke();g.setLineDash([]);g.globalAlpha=1;g.fillStyle=tx;g.font='13px sans-serif';g.textAlign='center';g.fillText(lab,x,y+R+18);}
+function gauge(g,x,y,wd,v,col,lab,tx){g.fillStyle=tx;g.font='12px sans-serif';g.textAlign='center';g.fillText(lab,x,y-6);g.strokeStyle=css('--border-strong');g.lineWidth=1;g.strokeRect(x-wd/2,y,wd,8);g.fillStyle=col;const L=Math.max(-1,Math.min(1,v))*wd/2;g.fillRect(Math.min(x,x+L),y,Math.abs(L),8);g.strokeStyle=tx;g.beginPath();g.moveTo(x,y-2);g.lineTo(x,y+10);g.stroke();}
+function draw(){const S=SC[cur],x=S.x,r=S.r,ph=2*Math.PI*t;const tx=css('--text-primary'),mu2=css('--text-secondary');
+let [g,W,H]=fit(cv);g.clearRect(0,0,W,H);const sc=W/680;g.save();g.scale(sc,sc);
+const th1=val(x.t1,ph)/ab(r.t1),th2=val(x.t2,ph)/ab(r.t2),tsv=val(x.ts,ph)/ab(r.ts),lc=val(x.a2,ph)/ab(r.a2);
+const mx=110,px=470,cy=95,R=48;
+const nz=14,x0=mx+R+8,x1=px-R-8,amp=10+4*Math.min(1,Math.abs(tsv));
+g.strokeStyle=S.w==='a'?'#e34948':mu2;g.lineWidth=S.w==='a'?2.2:1.6;g.beginPath();g.moveTo(x0,cy);for(let i=1;i<nz;i++){const xx=x0+(x1-x0)*i/nz;g.lineTo(xx,cy+(i%2?-amp:amp));}g.lineTo(x1,cy);g.stroke();
+g.fillStyle=mu2;g.font='12px sans-serif';g.textAlign='center';g.fillText('減速機のねじれ（ばね K_s）',(x0+x1)/2,cy-26);
+gauge(g,(x0+x1)/2,cy+40,150,tsv*0.8,'#888780','ねじれトルク τ_s',mu2);
+disk(g,mx,cy,R,0.5*th1,'#2a78d6','モータ',tx);
+disk(g,px,cy,R,0.5*th2,'#eb6834','滑車',tx);
+const rx=px+R,wy=cy+60-22*th2;g.strokeStyle=mu2;g.lineWidth=1.5;g.beginPath();g.moveTo(rx,cy);g.lineTo(rx,wy-28);g.stroke();
+g.fillStyle=css('--surface-2');g.strokeStyle='#eb6834';g.lineWidth=1.5;g.fillRect(rx-14,wy-28,28,12);g.strokeRect(rx-14,wy-28,28,12);
+g.fillStyle='#888780';g.fillRect(rx-22,wy-14,44,34);g.fillStyle=css('--surface-1');g.font='12px sans-serif';g.textAlign='center';g.fillText('荷',rx,wy+8);
+gauge(g,610,40,100,lc*0.8,'#eb6834','ロードセル',mu2);
+const p=0.6+0.4*Math.abs(Math.cos(ph));
+if(S.w==='a'){g.globalAlpha=p;arrow(g,(x0+x1)/2,cy-62,(x0+x1)/2,cy-34,'#e34948');g.globalAlpha=1;g.fillStyle='#e34948';g.font='13px sans-serif';g.fillText('(a) ω_err：ねじれに入る',(x0+x1)/2,cy-68);}
+else if(S.w==='b'){g.globalAlpha=p;g.strokeStyle='#6250d6';g.lineWidth=2.4;g.beginPath();g.arc(mx,cy,R+12,-2.6,-0.9);g.stroke();arrow(g,mx+(R+12)*Math.cos(-1.1),cy+(R+12)*Math.sin(-1.1),mx+(R+12)*Math.cos(-0.85),cy+(R+12)*Math.sin(-0.85),'#6250d6');g.globalAlpha=1;g.fillStyle='#6250d6';g.font='13px sans-serif';g.textAlign='center';g.fillText('(b) τ_dis：モータの軸を押す',mx+30,cy-R-22);}
+else{g.fillStyle=mu2;g.font='13px sans-serif';g.textAlign='center';g.fillText('実機：揺れの元は未確定',(mx+px)/2,cy-68);}
+if(S.cmp){const lab=S.cmp===1?'陶山さんの補償 T_m':'モータ側の補償 −1/K_t';g.fillStyle='#1baf7a';g.font='13px sans-serif';g.textAlign='left';g.fillText('＋ '+lab+'（補償電流を足す）',8,H/sc-8);}
+g.restore();
+[g,W,H]=fit(tr);g.clearRect(0,0,W,H);const span=2.5,mid=H/2,am=H*0.2;
+g.strokeStyle=css('--border');g.lineWidth=1;g.beginPath();g.moveTo(0,mid);g.lineTo(W,mid);g.stroke();
+const ob=document.getElementById('obs').checked;
+const lines=[[x.a1,ab(r.a1),'#2a78d6',[]],[x.a2,ab(r.a2),'#eb6834',[]]];
+if(ob){lines.push([x.pr,ab(r.a2),'#898781',[5,4]]);lines.push([sb(x.a2,x.pr),ab(r.a2),'#e34948',[]]);}
+for(const[q,n,col,dash]of lines){g.strokeStyle=col;g.lineWidth=2;g.setLineDash(dash);g.beginPath();for(let i=0;i<=W;i+=2){const tt=t-span+span*i/W;const y=mid-am*val(q,2*Math.PI*tt)/n;i?g.lineTo(i,y):g.moveTo(i,y);}g.stroke();g.setLineDash([]);}
+g.fillStyle=mu2;g.font='12px sans-serif';g.textAlign='left';g.fillText('← 過去',6,14);g.textAlign='right';g.fillText('いま →',W-6,14);
+document.getElementById('lgp').style.display=ob?'':'none';document.getElementById('lgr').style.display=ob?'':'none';}
+const $=id=>document.getElementById(id);
+function bd(){const S=SC[cur],ob=$('obs').checked,on=(id,v)=>$(id).style.opacity=v;
+const A=S.w==='a',B=S.w==='b',Rl=S.w==='r';
+on('gA',A?1:Rl?0.55:0.15);on('gB',B?1:Rl?0.55:0.15);
+$('rA').setAttribute('stroke-dasharray',Rl?'4 3':'');$('rB').setAttribute('stroke-dasharray',Rl?'4 3':'');
+$('lA').classList.toggle('flow',A);$('lB').classList.toggle('flow',B);
+$('qT').textContent=Rl?'実機：(a) と (b) のどちらから入るか？ → 向き・速さは (b) に近い':'';
+const C=S.cmp>0;on('gC',C?1:0.12);$('lC').classList.toggle('flow',C);
+$('cTx').textContent=S.cmp===3?'−1/K_t':'T_m(s)';$('cIn').textContent=S.cmp===3?'τ̂_dis':'ω̂_err';
+on('gO',C||ob?1:0.12);$('oTx').textContent=S.cmp===3?'トルクのオブザーバ':'振幅推定オブザーバ';
+$('oF').style.opacity=S.cmp===3?0.15:1;}
+function upd(){const S=SC[cur],x=S.x,r=S.r;document.querySelectorAll('#stp button').forEach(b=>b.classList.toggle('on',+b.dataset.s===cur));
+$('cap').textContent=S.cap;
+$('m1').textContent=S.w==='r'?'実機（基準）':Math.round(100*ab(x.a1)/ab(r.a1))+'%';
+$('m2').textContent=S.w==='r'?'実機（基準）':(S.cmp===1?'ほぼ 0%':Math.round(100*ab(x.a2)/ab(r.a2))+'%');
+$('m3').textContent=S.ang;bd();}
+document.querySelectorAll('#stp button').forEach(b=>b.onclick=()=>{cur=+b.dataset.s;upd();draw();});
+$('obs').onchange=()=>{bd();draw();};
+$('pp').onclick=()=>{run=!run;$('pp').textContent=run?'一時停止':'再生';};
+function loop(n){const dt=(n-last)/1000;last=n;if(run)t+=dt*(+$('spd').value);draw();requestAnimationFrame(loop);}
+upd();requestAnimationFrame(loop);
+if(window.Chart){
+const dk=matchMedia('(prefers-color-scheme: dark)').matches;
+const ink=dk?'#f0efec':'#0b0b0b',grid=dk?'#2c2c2a':'#e1e0d9',tick='#898781';
+const v=[10.2,17.5,25.1,32.8,40.8,49.1,57.7,66.5,75.7];
+const P=(a)=>a.map((y,i)=>({x:v[i],y}));
+new Chart($('ch'),{type:'line',data:{datasets:[
+{label:'実機',data:P([0.1074,0.1035,0.0737,0.0976,0.1359,0.1063,0.0947,0.0889,0.0573]),showLine:false,pointRadius:5,pointBackgroundColor:ink,borderColor:ink},
+{label:'(a)',data:P([0.0028,0.0086,0.0187,0.0345,0.0593,0.1012,0.18,0.3164,0.3141]),borderColor:'#e34948',borderDash:[6,4],borderWidth:2,pointRadius:2,pointBackgroundColor:'#e34948'},
+{label:'(b)',data:P([0.1589,0.1569,0.1512,0.141,0.1253,0.1012,0.0596,0.0626,0.1498]),borderColor:'#6250d6',borderWidth:2,pointRadius:2,pointBackgroundColor:'#6250d6'}]},
+options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+'：'+c.parsed.y.toFixed(3)+' rad/s'}}},
+scales:{x:{type:'linear',min:0,max:80,title:{display:true,text:'モータの速さ [rad/s]',color:tick},ticks:{color:tick},grid:{color:grid}},
+y:{type:'logarithmic',min:0.002,max:0.5,title:{display:true,text:'ω_m の次数2 [rad/s]（対数）',color:tick},ticks:{color:tick,callback:v=>[0.001,0.01,0.1,1].includes(+v.toPrecision(1))?v:''},grid:{color:grid}}}}});}
+</script>
+</body>
+</html>
