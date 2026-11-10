@@ -3,3 +3,9 @@
 .obsidian/cache
 .trash/
 _import/
+
+# 大きいファイル（実験データ・動画など）はOneDriveへ
+*.mat
+*.mp4
+*.mov
+*.zip
