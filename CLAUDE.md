@@ -1,7 +1,7 @@
 # 研究Vault 運用ルール
 
 たくま(横倉研・MoonLifter)の研究メモ置き場。Claudeはこのルールに従って読み書きする。
-Vaultの場所: `C:\Users\takum\Obsidian\研究`
+Vaultの場所: `C:\Users\takum\OneDrive\Obsidian\研究`
 
 ## フォルダ
 - `daily/`      日々のメモ。1日1ファイル `YYYY-MM-DD.md`、時系列で追記
