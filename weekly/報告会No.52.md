@@ -33,16 +33,17 @@ aliases: [No.52, 報告書No.52, 2026-12-02]
 - 減速機が壊れる前(6/23 0 kg、7/01 5 kg)からロードセルに 40〜41 Hz の谷がある → 減速機の破損による揺れではない
 - 叩き試験で、フレームの長辺を横から叩くと 41 Hz が飛び抜けて大きい → 吊っているフレームの揺れの可能性が高い
 - 10 次(地面 —Kbm, Dbm— 梁 Jbm —Kb, Db— 本体)で Pvl のずれ 152.3 → 83.2
+- (MT の指摘を受けて 12/01)7角形の正弦級数は K = 1000 でも角度はのこぎり波にならない。のこぎり波になるのは加速度(1.3.1 節)
 
 ## 課題・来週やること
-- [ ] 1 章の「MT でいただいたご指摘・決まったこと」を MT(11/30)の後に記入する
+- [x] 1 章の「MT でいただいたご指摘・決まったこと」を MT(11/30)の後に記入する → 12/01 記入(摩擦の 2 次式、7角形の K、学会、中古の実機の 2.073 次)。**代品の時期・アナログモニタ出力は赤字のまま**(daily 2026-12-01 15:36)
 - [ ] 東陽テクニカの返事が来たら 5 章を更新する
 - [ ] 10 次モデルを採るか、減衰の置き場所(40 Hz の減衰比が実機の約 2 倍)を先生と相談する
 - [x] 3 章の図は書き込みの案なので、清書(Affinity など)するか → 12/01 清書した 10 次モデルの図に差し替えた(daily 2026-12-01)
 
 ## 報告書(LaTeX)
-- `C:\Users\takum\OneDrive\Report\261202\Report_Template.tex`(PDF は `out/Report_Template.pdf`、11 ページ)
-- 図: `figure/` に hof_pvl_3data、jointfit_iq、oldfra_40hz、tap_map、tap_summary、tap_hold、model10_fig、model10_fra
+- `C:\Users\takum\OneDrive\Report\261202\Report_Template.tex`(PDF は `out/Report_Template.pdf`、12 ページ)
+- 図: `figure/` に hof_pvl_3data、jointfit_iq、oldfra_40hz、tap_map、tap_summary、tap_hold、model10_fig、model10_fra、ATEpoly_K1000
 
 ## 関連
 - [[未解決課題と次にやること]]
